@@ -1,0 +1,102 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    display: flex;
+    height: 100vh;
+}
+
+section {
+    border: 3px solid black;
+    flex: 1;
+    max-height: 100%;
+}
+
+section > * {
+    border: 1px solid black;
+    margin: 8px;
+    padding: 16px;
+}
+
+section.flex-vertical {
+    display: flex;
+    flex-direction: column;
+}
+
+section.flex-vertical > * {
+    flex: 1;
+    height: calc(50% - 16px);
+}
+
+form > input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+}
+
+form > button {
+    display: block;
+    margin: 12px auto 0;
+    padding: 8px;
+}
+
+.db-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.controls {
+    display: flex;
+}
+
+.search {
+    flex: 1;
+}
+
+.scroll-list {
+    flex: 1;
+    overflow: scroll;
+    margin-top: 8px;
+}
+
+.in-db {
+    display: flex;
+    border-bottom: 1px solid black;
+    padding: 2px;
+}
+
+.in-db.hidden {
+    display: none;
+}
+
+.in-db:nth-child(even) {
+    background: #ddd;
+}
+
+.in-db > span {
+    flex: 1;
+}
+
+.in-db > .remove {
+    display: none;
+}
+
+.to-print .in-db > .add {
+    display: none;
+}
+
+.to-print .in-db > .remove {
+    display: block;
+}
+
+#print {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+}

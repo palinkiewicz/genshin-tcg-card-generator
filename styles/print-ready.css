@@ -1,0 +1,467 @@
+@font-face {
+    font-family: "Genshin Font";
+    src: url("../fonts/zh-cn.ttf");
+}
+
+* {
+    font-family: "Genshin Font", serif;
+    box-sizing: border-box;
+
+    --basic-text-stroke-color: #888;
+    --darker-text-stroke-color: #222;
+}
+
+u {
+    text-decoration-color: white;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    row-gap: 5.5mm;
+    flex-wrap: wrap;
+}
+
+.card {
+    overflow: hidden;
+    width: 56mm;
+    height: 87mm;
+    position: relative;
+}
+
+.card-back-title {
+    display: none;
+}
+
+/*
+Card backs
+*/
+.card-backs {
+    flex-direction: row-reverse;
+}
+
+.card-backs > .card {
+    background-image: url("../images/genshin-card-back.png")!important;
+    background-size: cover!important;
+    background-position: center!important;
+    background-blend-mode: normal!important;
+}
+
+.card-backs > .card > * {
+    display: none!important;
+}
+
+.card-backs > .card > .card-back-title {
+    display: block!important;
+    position: absolute;
+    bottom: 3mm;
+    left: 50%;
+    translate: -50% 0;
+    font-size: 6mm;
+    color: white;
+    -webkit-text-stroke: 0.15mm var(--basic-text-stroke-color);
+    text-align: center;
+}
+
+/*
+Character card
+*/
+.character-card {
+    background-size: 110% auto;
+    background-position: center -3.5mm;
+}
+
+.character-card > .wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    filter: drop-shadow(0 0 2mm black);
+}
+
+.character-card > .wrapper > .title {
+    font-size: 5.5mm;
+    color: white;
+    text-align: center;
+    -webkit-text-stroke: 0.15mm var(--darker-text-stroke-color);
+    padding: 2mm 8mm;
+    background: linear-gradient(180deg, rgba(143,124,92,1) 1%, rgba(234,232,229,1) 2%, rgba(234,232,229,1) 7%, rgba(143,124,92,1) 8%,
+        rgba(143,124,92,1) 9%, rgba(173,149,107,1) 10%, rgba(206,183,137,1) 90%, rgba(143,124,92,1) 91%,
+        rgba(143,124,92,1) 92%, rgba(234,232,229,1) 93%, rgba(234,232,229,1) 98%, rgba(143,124,92,1) 99%);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+
+.character-card > .health {
+    position: absolute;
+    left: 3mm;
+    top: 3mm;
+    background-image: url("https://static.wikia.nocookie.net/gensin-impact/images/6/6d/Genius_Invokation_TCG_Health.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-size: 7mm;
+    color: white;
+    -webkit-text-stroke: 0.25mm var(--darker-text-stroke-color);
+    padding: 2mm;
+    filter: drop-shadow(0 0 2mm black);
+}
+
+/*
+Character info card
+*/
+.character-info-card {
+    background-color: rgba(0, 0, 0, 0.4);
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+}
+.character-info-card.anemo {
+    background-image: url("../images/character-info/anemo-info-bg.png");
+}
+.character-info-card.cryo {
+    background-image: url("../images/character-info/cryo-info-bg.png");
+}
+.character-info-card.dendro {
+    background-image: url("../images/character-info/dendro-info-bg.png");
+}
+.character-info-card.electro {
+    background-image: url("../images/character-info/electro-info-bg.png");
+}
+.character-info-card.geo {
+    background-image: url("../images/character-info/geo-info-bg.png");
+}
+.character-info-card.hydro {
+    background-image: url("../images/character-info/hydro-info-bg.png");
+}
+.character-info-card.pyro {
+    background-image: url("../images/character-info/pyro-info-bg.png");
+}
+
+.character-info-card > .header {
+    display: flex;
+    align-items: center;
+}
+
+.character-info-card > .header > .sigil {
+    background-size: cover;
+    background-position: center;
+    width: 12mm;
+    height: 12mm;
+    margin: 2mm;
+    filter: drop-shadow(0 0 2mm black);
+}
+.character-info-card.anemo > .header > .sigil {
+    background-image: url("../images/sigils/anemo-sigil.png");
+}
+.character-info-card.cryo > .header > .sigil {
+    background-image: url("../images/sigils/cryo-sigil.png");
+}
+.character-info-card.dendro > .header > .sigil {
+    background-image: url("../images/sigils/dendro-sigil.png");
+}
+.character-info-card.electro > .header > .sigil {
+    background-image: url("../images/sigils/electro-sigil.png");
+}
+.character-info-card.geo > .header > .sigil {
+    background-image: url("../images/sigils/geo-sigil.png");
+}
+.character-info-card.hydro > .header > .sigil {
+    background-image: url("../images/sigils/hydro-sigil.png");
+}
+.character-info-card.pyro > .header > .sigil {
+    background-image: url("../images/sigils/pyro-sigil.png");
+}
+
+.character-info-card > .header > .basic-info {
+    flex: 1;
+    margin-right: 2mm;
+}
+
+.character-info-card > .header > .basic-info > .title {
+    text-align: center;
+    font-size: 5mm;
+    color: white;
+    -webkit-text-stroke: 0.12mm var(--basic-text-stroke-color);
+}
+
+.character-info-card > .header > .basic-info > .weapon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1mm;
+    font-size: 3mm;
+    color: white;
+    -webkit-text-stroke: 0.08mm var(--basic-text-stroke-color);
+    text-transform: capitalize;
+}
+
+.character-info-card > .header > .basic-info > .weapon::before {
+    content: '';
+    display: block;
+    background-size: cover;
+    background-position: center;
+    height: 4mm;
+    width: 4mm;
+    filter: drop-shadow(0 0 1mm black);
+}
+.character-info-card > .header > .basic-info > .weapon.sword::before {
+    background-image: url("../images/weapons/sword.png");
+}
+.character-info-card > .header > .basic-info > .weapon.catalyst::before {
+    background-image: url("../images/weapons/catalyst.png");
+}
+.character-info-card > .header > .basic-info > .weapon.polearm::before {
+    background-image: url("../images/weapons/polearm.png");
+}
+.character-info-card > .header > .basic-info > .weapon.bow::before {
+    background-image: url("../images/weapons/bow.png");
+}
+.character-info-card > .header > .basic-info > .weapon.claymore::before {
+    background-image: url("../images/weapons/claymore.png");
+}
+
+.character-info-card > .skills {
+    margin: 0 2mm;
+}
+
+.character-info-card .skill {
+    margin-top: 2mm;
+}
+
+.character-info-card > .skills.lower-margins .skill {
+    margin-top: 1mm;
+}
+
+.character-info-card .skill > .info {
+    display: flex;
+    align-items: center;
+    gap: 1mm;
+}
+
+.character-info-card .skill > .info > img {
+    height: 5mm;
+    filter: drop-shadow(0 0 1mm rgba(0, 0, 0, 0.7));
+}
+
+.character-info-card .skill > .info > .title {
+    font-size: 3.2mm;
+    color: white;
+    -webkit-text-stroke: 0.09mm var(--basic-text-stroke-color);
+    flex: 1;
+}
+
+.character-info-card > .skills.lower-title-fontsize .skill > .info > .title {
+    font-size: 2.5mm;
+    -webkit-text-stroke: 0.08mm var(--basic-text-stroke-color);
+}
+
+.additional .title {
+    padding: 3mm 2mm 2mm;
+}
+
+.character-info-card .skill > .info > .costs {
+    display: flex;
+    gap: 0.5mm;
+}
+
+.costs > div {
+    font-size: 4mm;
+    color: white;
+    -webkit-text-stroke: 0.08mm var(--darker-text-stroke-color);
+    width: 5mm;
+    height: 5mm;
+    padding-top: 0.2mm;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    filter: drop-shadow(0 0 1mm rgba(0, 0, 0, 0.5));
+}
+.costs .anemo {
+    background-image: url("../images/costs/anemo.png");
+}
+.costs .cryo {
+    background-image: url("../images/costs/cryo.png");
+}
+.costs .dendro {
+    background-image: url("../images/costs/dendro.png");
+}
+.costs .electro {
+    background-image: url("../images/costs/electro.png");
+}
+.costs .energy {
+    background-image: url("../images/costs/energy.png");
+}
+.costs .geo {
+    background-image: url("../images/costs/geo.png");
+}
+.costs .hydro {
+    background-image: url("../images/costs/hydro.png");
+}
+.costs .pyro {
+    background-image: url("../images/costs/pyro.png");
+}
+.costs .matching {
+    background-image: url("../images/costs/matching.png");
+}
+.costs .unaligned {
+    background-image: url("../images/costs/unaligned.png");
+}
+
+.character-info-card .skill > .effects {
+    font-size: 2.2mm;
+    color: white;
+    -webkit-text-stroke: 0.06mm var(--basic-text-stroke-color);
+    padding: 1.5mm 1mm 1mm 6mm;
+}
+
+.character-info-card > .skills.lower-margins .skill > .effects {
+    padding: 1mm 1mm 0.5mm 6mm;
+}
+
+.character-info-card > .skills.lower-fontsize .skill > .effects {
+    font-size: 2mm;
+}
+
+.additional > .more-info {
+    font-size: 2.5mm;
+    color: white;
+    -webkit-text-stroke: 0.06mm var(--basic-text-stroke-color);
+    padding: 2mm 2mm;
+}
+
+/*
+Item card
+*/
+.item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-size: 110% auto;
+    background-position: center -3.5mm;
+}
+
+.item-card > .basic-info {
+    position: relative;
+    color: white;
+    text-align: center;
+    overflow: visible;
+    filter: drop-shadow(0 0 2mm black);
+}
+
+.item-card > .basic-info > .wrapper {
+    padding: 2mm 6mm;
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+}
+
+.item-card > .basic-info > .wrapper.Equipment {
+    background: linear-gradient(180deg, rgba(143,124,92,1) 1%, rgba(234,232,229,1) 2%, rgba(234,232,229,1) 7%, rgba(143,124,92,1) 8%,
+    rgba(143,124,92,1) 9%, rgba(173,149,107,1) 10%, rgba(206,183,137,1) 90%, rgba(143,124,92,1) 91%,
+    rgba(143,124,92,1) 92%, rgba(234,232,229,1) 93%, rgba(234,232,229,1) 98%, rgba(143,124,92,1) 99%);;
+}
+
+.item-card > .basic-info > .wrapper.Event {
+    background: linear-gradient(180deg, rgba(143,124,92,1) 1%, rgba(234,232,229,1) 2%, rgba(234,232,229,1) 7%, rgba(143,124,92,1) 8%,
+    rgba(143,124,92,1) 9%, #c37e6b 10%, #d2a28c 90%, rgba(143,124,92,1) 91%,
+    rgba(143,124,92,1) 92%, rgba(234,232,229,1) 93%, rgba(234,232,229,1) 98%, rgba(143,124,92,1) 99%);
+}
+
+.item-card > .basic-info > .wrapper.Support {
+    background: linear-gradient(180deg, rgba(143,124,92,1) 1%, rgba(234,232,229,1) 2%, rgba(234,232,229,1) 7%, rgba(143,124,92,1) 8%,
+    rgba(143,124,92,1) 9%, #7d827a 10%, #a7b496 90%, rgba(143,124,92,1) 91%,
+    rgba(143,124,92,1) 92%, rgba(234,232,229,1) 93%, rgba(234,232,229,1) 98%, rgba(143,124,92,1) 99%);
+}
+
+.item-card > .basic-info > .wrapper.Summon {
+    background: linear-gradient(180deg, rgba(143,124,92,1) 1%, rgba(234,232,229,1) 2%, rgba(234,232,229,1) 7%, rgba(143,124,92,1) 8%,
+    rgba(143,124,92,1) 9%, #966dc8 10%, #c9a4ff 90%, rgba(143,124,92,1) 91%,
+    rgba(143,124,92,1) 92%, rgba(234,232,229,1) 93%, rgba(234,232,229,1) 98%, rgba(143,124,92,1) 99%);;
+}
+
+.item-card > .basic-info > .wrapper  > .title {
+    font-size: 3.6mm;
+    -webkit-text-stroke: 0.1mm var(--darker-text-stroke-color);
+    line-break: normal;
+}
+
+.item-card > .basic-info > .wrapper  > .type {
+    font-size: 3mm;
+    -webkit-text-stroke: 0.09mm var(--darker-text-stroke-color);
+}
+
+.item-card > .basic-info > .costs {
+    display: flex;
+    gap: 1mm;
+    position: absolute;
+    left: 50%;
+    translate: -50% 100%;
+    bottom: -2mm;
+}
+
+.item-card > .basic-info > .costs > div {
+    font-size: 4.5mm;
+    -webkit-text-stroke: 0.15mm var(--darker-text-stroke-color);
+    width: 6mm;
+    height: 6mm;
+    padding-top: 0.4mm;
+}
+
+.item-card > .effects {
+    width: 100%;
+    font-size: 2.2mm;
+    color: white;
+    -webkit-text-stroke: 0.07mm var(--basic-text-stroke-color);
+    text-align: center;
+    padding: 3mm 3mm 3mm 3mm;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 5%, rgba(0,0,0,0.8) 100%);
+}
+
+/*
+Damage text colors
+*/
+b {
+    font-weight: normal;
+    -webkit-text-stroke: 0.1mm #fff;
+}
+
+.text-anemo, .text-anemo b {
+    -webkit-text-stroke: 0.1mm #61DACF;
+}
+
+.text-cryo, .text-cryo b {
+    -webkit-text-stroke: 0.1mm #8AE2FA;
+}
+
+.text-dendro, .text-dendro b {
+    -webkit-text-stroke: 0.1mm #B2D85E;
+}
+
+.text-electro, .text-electro b {
+    -webkit-text-stroke: 0.1mm #8343A8;
+}
+
+.text-geo, .text-geo b {
+    -webkit-text-stroke: 0.1mm #EBC444;
+}
+
+.text-hydro, .text-hydro b {
+    -webkit-text-stroke: 0.1mm #5595D8;
+}
+
+.text-pyro, .text-pyro b {
+    -webkit-text-stroke: 0.1mm #C34039;
+}
+
+/*
+Additional print settings
+*/
+@media print {
+    .hide-on-print {
+        display: none;
+    }
+}
