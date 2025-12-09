@@ -100,7 +100,7 @@ Character card
     position: absolute;
     left: 3mm;
     top: 3mm;
-    background-image: url("https://static.wikia.nocookie.net/gensin-impact/images/6/6d/Genius_Invokation_TCG_Health.png");
+    background-image: url("../images/health.png");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
