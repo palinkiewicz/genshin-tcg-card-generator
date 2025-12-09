@@ -58,7 +58,7 @@ function characterCard(int $id): void
         echo <<< SKILL
                 <div class="skill">
                     <div class="info">
-                        <img src="$img" alt="" class="icon">
+                        <img src="images/skills/$img" alt="" class="icon">
                         <div class="title">$title</div>
                         <div class="costs">
         SKILL;

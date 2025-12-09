@@ -65,7 +65,7 @@ if (!is_null($html->find('.wikitable.talent-table', 0)->find('tr', 10))) {
 downloadImageFromUrl($characterImg, 'character-cards');
 $characterImg = getNameFromUrl($characterImg);
 
-foreach ($skills as $skill) {
+foreach ($skills as &$skill) {
     downloadImageFromUrl($skill['img'], 'skills');
     $skill['img'] = getNameFromUrl($skill['img']);
 }
