@@ -43,8 +43,8 @@ if ($db->query("SELECT id FROM characters WHERE name = '$name'")->num_rows > 0) 
 }
 
 $hp = trim($html->find('.tcg-health', 0)->plaintext);
-$element = trim(strtolower($html->find('[data-source="element"] > .pi-data-value > a', 1)->plaintext));
-$weapon = trim(strtolower($html->find('[data-source="weapon"] > .pi-data-value > a', 1)->plaintext));
+$element = trim(strtolower($html->find('[data-source="element"] > .pi-data-value > a', 0)->plaintext));
+$weapon = trim(strtolower($html->find('[data-source="weapon"] > .pi-data-value > a', 0)->plaintext));
 $characterImg = trim(substr(
     $html->find('.pi-image-thumbnail', 0)->getAttribute('src'),
     0,
